@@ -1,0 +1,162 @@
+* {
+box-sizing: border-box;
+}
+html,
+body {
+width: 100%;
+min-height: 100vh;
+margin: 0;
+padding: 0;
+font-family: Arial, Helvetica, sans-serif;
+}
+/* Main card container: relatively positioned so the badge and icon
+inside it can be absolutely positioned against it */
+#profile-card {
+width: 100%;
+min-height: 100vh;
+margin: 0;
+border: 2px solid #d8d8d0;
+border-radius: 0;
+overflow: hidden;
+position: relative;
+background: linear-gradient(
+135deg,
+#eef3fb,
+#f7f9fc
+);
+box-shadow: none;
+}
+.card-header {
+height: 30vh;
+min-height: 210px;
+background: linear-gradient(
+135deg,
+#1f3a5f,
+#3d6ea5
+);
+}
+/* Badge is absolutely positioned relative to #profile-card */
+.badge {
+position: absolute;
+top: 20px;
+right: 20px;
+padding: 10px 18px;
+border: 2px solid #ffffff;
+border-radius: 25px;
+background-color: #16283f;
+color: #ffffff;
+font-weight: bold;
+font-size: 15px;
+}
+.profile-content {
+padding: 100px 8% 50px 8%;
+text-align: center;
+}
+/* Relative container so the decorative icon can be positioned
+against the image, not the whole page */
+.profile-image-box {
+width: clamp(140px, 22vw, 180px);
+height: clamp(140px, 22vw, 180px);
+position: relative;
+margin: calc(-1 * clamp(150px, 25vw, 190px)) auto 25px auto;
+}
+.profile-image {
+width: 100%;
+height: 100%;
+display: block;
+border: 4px solid #6c6c6c;
+border-radius: 50%;
+object-fit: cover;
+}
+/* Decorative icon overlaps bottom-left of the image using absolute positioning */
+.decorative-icon {
+position: absolute;
+bottom: 5px;
+left: -12px;
+width: 45px;
+height: 45px;
+padding: 8px;
+border: 3px solid #ffffff;
+border-radius: 50%;
+background-color: #e0993f;
+color: #ffffff;
+font-size: 22px;
+font-weight: bold;
+text-align: center;
+}
+.profile-content h1 {
+margin: 15px 0 8px 0;
+color: #222222;
+font-size: clamp(27px, 5vw, 36px);
+}
+.course {
+margin: 5px 0;
+color: #555555;
+font-size: clamp(17px, 3vw, 20px);
+}
+.college {
+margin: 8px 0;
+color: #666666;
+font-size: clamp(14px, 2.5vw, 16px);
+}
+.cgpa {
+display: inline-block;
+margin: 15px 0;
+padding: 8px 18px;
+border: 1px solid #3d6ea5;
+border-radius: 20px;
+background-color: #ffffff;
+color: #1f3a5f;
+font-weight: bold;
+}
+.profile-content hr {
+width: 80%;
+margin: 15px auto 20px auto;
+border: 0;
+border-top: 1px solid #555555;
+}
+.bio-section {
+margin-top: 10px;
+}
+.bio-section .bio {
+margin: 0;
+padding: 0 15px;
+color: #444444;
+font-family: Georgia, "Times New Roman", serif;
+font-size: clamp(15px, 2.5vw, 17px);
+font-style: italic;
+line-height: 1.7;
+}
+/* Media query: stack elements vertically and resize badge/photo on small screens */
+@media screen and (max-width: 600px) {
+#profile-card {
+width: 100%;
+min-height: 100vh;
+border: 2px solid #d8d8d0;
+border-radius: 0;
+}
+.card-header {
+height: 28vh;
+min-height: 170px;
+}
+.profile-content {
+padding: 75px 7% 35px 7%;
+}
+.profile-image-box {
+margin-bottom: 20px;
+}
+.badge {
+top: 12px;
+right: 12px;
+padding: 7px 12px;
+font-size: 12px;
+}
+.decorative-icon {
+width: 38px;
+height: 38px;
+bottom: 0;
+left: -10px;
+padding: 6px;
+font-size: 18px;
+}
+}
